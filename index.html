@@ -75,21 +75,6 @@
   .card h3 { margin: 0 0 8px; font-size: 1.02rem; }
   .card p { margin: 0; color: var(--muted); font-size: .93rem; }
 
-  .flow {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-    color: var(--muted); font-size: .92rem;
-  }
-  .flow .node {
-    border: 1px solid var(--line); background: #121a26;
-    border-radius: 8px; padding: 8px 14px; color: #cdd6e4;
-  }
-  .flow .arrow { color: #3d4d63; }
-
-  .note {
-    border-left: 2px solid #2b4a7d; padding: 4px 0 4px 16px;
-    color: var(--muted); font-size: .9rem; margin-top: 8px;
-  }
-
   footer {
     margin-top: 48px; padding: 26px 0 44px;
     border-top: 1px solid var(--line); color: #6f7d92; font-size: .86rem;
@@ -143,24 +128,16 @@
   </section>
 
   <section>
-    <h2>怎麼串起來</h2>
-    <div class="flow">
-      <span class="node">使用者</span>
-      <span class="arrow">→</span>
-      <span class="node">接入 / 中轉</span>
-      <span class="arrow">→</span>
-      <span class="node">鏡像 · 下載</span>
-      <span class="arrow">→</span>
-      <span class="node">多區域節點</span>
-      <span class="arrow">←</span>
-      <span class="node">面板統一管理</span>
-    </div>
-    <p class="note">同一個帳號與同一套設定，管所有節點；任何一個節點掉線，入口自動改走其他線路。</p>
+    <h2>統一登錄</h2>
+    <p class="lead" style="margin:0">
+      帳號系統與 <strong>MC Bless Skin</strong> 結合，直接沿用它的 OAuth 認證：
+      一次登入，四種節點全部通用，不需要另外註冊一組帳密。
+    </p>
   </section>
 
   <footer>
     <span>Project Pig Cloud · 專案介紹</span>
-    <span><a href="https://github.com/Ency0810/pig-cloud">GitHub</a></span>
+    <span>由某高校 MC 社團成員打造　·　<a href="https://github.com/Ency0810/pig-cloud">GitHub</a></span>
   </footer>
 
 </div>
