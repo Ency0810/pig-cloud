@@ -4,31 +4,165 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Pig Cloud</title>
-<meta name="description" content="Project Pig Cloud">
+<meta name="description" content="Project Pig Cloud — 以 VPN 中轉站、鏡像站、面板服節點與下載站組成的自建基礎設施專案。">
+<meta property="og:title" content="Project Pig Cloud">
+<meta property="og:description" content="VPN 中轉站、鏡像站、面板服節點、下載站，一個入口。">
+<meta property="og:type" content="website">
 <style>
-  :root { color-scheme: dark; }
+  :root {
+    color-scheme: dark;
+    --bg: #0b0e14;
+    --panel: #131a26;
+    --line: #24303f;
+    --text: #e6e9ef;
+    --muted: #94a2b8;
+    --accent: #4f8dfd;
+  }
   * { box-sizing: border-box; }
+  html, body { margin: 0; }
   body {
-    margin: 0; min-height: 100vh; display: grid; place-items: center;
-    background: radial-gradient(circle at 50% 0%, #1c2434, #0b0e14 60%);
-    color: #e6e9ef; font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif;
-    text-align: center; padding: 24px;
+    background:
+      radial-gradient(900px 420px at 50% -120px, #1b2a44 0%, transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
   }
-  .card { max-width: 640px; }
-  h1 { font-size: clamp(1.8rem, 6vw, 3rem); margin: 0 0 12px; letter-spacing: .02em; }
-  p { color: #9aa6b8; line-height: 1.7; margin: 0 auto 28px; max-width: 48ch; }
-  a.btn {
-    display: inline-block; padding: 12px 22px; border-radius: 8px;
-    background: #3b82f6; color: #fff; text-decoration: none; font-weight: 600;
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+
+  header.hero { padding: 96px 0 64px; text-align: center; }
+  .badge {
+    display: inline-block; font-size: .78rem; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--accent);
+    border: 1px solid #2b4a7d; background: #101b2d;
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 22px;
   }
-  a.btn:hover { background: #2f6fd6; }
+  h1 {
+    font-size: clamp(2rem, 7vw, 3.4rem); line-height: 1.15;
+    margin: 0 0 18px; letter-spacing: -.01em;
+  }
+  h1 span {
+    background: linear-gradient(90deg, #7fb0ff, #4f8dfd 55%, #9d7bff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lead { color: var(--muted); font-size: clamp(1rem, 2.4vw, 1.12rem); max-width: 56ch; margin: 0 auto; }
+
+  section { padding: 28px 0; }
+  h2 {
+    font-size: 1.15rem; letter-spacing: .04em; color: #cdd6e4;
+    margin: 0 0 22px; font-weight: 600;
+  }
+  h2::before {
+    content: ""; display: inline-block; width: 3px; height: .95em;
+    background: var(--accent); border-radius: 2px;
+    margin-right: 10px; vertical-align: -1px;
+  }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: linear-gradient(180deg, #151d2a, var(--panel));
+    border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 20px;
+  }
+  .card .icon {
+    width: 34px; height: 34px; margin-bottom: 14px;
+    color: var(--accent);
+  }
+  .card .icon svg { width: 100%; height: 100%; }
+  .card h3 { margin: 0 0 8px; font-size: 1.02rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .93rem; }
+
+  .flow {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    color: var(--muted); font-size: .92rem;
+  }
+  .flow .node {
+    border: 1px solid var(--line); background: #121a26;
+    border-radius: 8px; padding: 8px 14px; color: #cdd6e4;
+  }
+  .flow .arrow { color: #3d4d63; }
+
+  .note {
+    border-left: 2px solid #2b4a7d; padding: 4px 0 4px 16px;
+    color: var(--muted); font-size: .9rem; margin-top: 8px;
+  }
+
+  footer {
+    margin-top: 48px; padding: 26px 0 44px;
+    border-top: 1px solid var(--line); color: #6f7d92; font-size: .86rem;
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
+  }
+  footer a { color: #8fb4ea; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
-  <main class="card">
-    <h1>Project Pig Cloud</h1>
-    <p>內容準備中。</p>
-    <a class="btn" href="https://github.com/Ency0810/pig-cloud">GitHub Repo</a>
-  </main>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="badge">Self-hosted Infrastructure</div>
+    <h1><span>Project Pig Cloud</span></h1>
+    <p class="lead">
+      自建的分散式基礎設施專案：用中轉、鏡像、面板與下載四種節點，
+      把「連得上、載得快、管得動」這三件事收進同一個入口。
+    </p>
+  </header>
+
+  <section>
+    <h2>四個組成</h2>
+    <div class="grid">
+
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V7l7-4z"/><path d="M9.5 12.5l1.8 1.8 3.4-3.6"/></svg></div>
+        <h3>VPN 中轉站</h3>
+        <p>穩定的中轉節點，隱藏真實出口、縮短繞行路徑，讓連線在不同線路之間自動切換而不中斷。</p>
+      </article>
+
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <h3>鏡像站</h3>
+        <p>常用發行版、套件源與專案檔案的反向代理鏡像，就近取用、避開上游限速與斷流。</p>
+      </article>
+
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></div>
+        <h3>面板服節點</h3>
+        <p>統一面板管理多區域節點，集中查看線上狀態、流量與服務健康度，設定一次、全節點同步。</p>
+      </article>
+
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 11l4 4 4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></div>
+        <h3>下載站</h3>
+        <p>檔案分發入口，支援多節點加速與斷點續傳，把小檔到大鏡像都放在同一個地方。</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>怎麼串起來</h2>
+    <div class="flow">
+      <span class="node">使用者</span>
+      <span class="arrow">→</span>
+      <span class="node">接入 / 中轉</span>
+      <span class="arrow">→</span>
+      <span class="node">鏡像 · 下載</span>
+      <span class="arrow">→</span>
+      <span class="node">多區域節點</span>
+      <span class="arrow">←</span>
+      <span class="node">面板統一管理</span>
+    </div>
+    <p class="note">同一個帳號與同一套設定，管所有節點；任何一個節點掉線，入口自動改走其他線路。</p>
+  </section>
+
+  <footer>
+    <span>Project Pig Cloud · 專案介紹</span>
+    <span><a href="https://github.com/Ency0810/pig-cloud">GitHub</a></span>
+  </footer>
+
+</div>
 </body>
 </html>
